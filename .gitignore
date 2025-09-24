@@ -1,0 +1,2 @@
+# Do not track environmet variables
+server_side/.env 
