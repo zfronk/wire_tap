@@ -12,6 +12,14 @@ const delay_time = (delay_time) =>{
 
 }
 
+// Function to clear error box
+const clear_error_box = async (error_box) =>{
+    await delay_time(2000);
+    error_box.textContent = "";
+    return;
+
+}
+
 // Event listener on form submission
 username_form.addEventListener("submit", async (event) =>{
     event.preventDefault(); //  Prevent default submission
@@ -27,11 +35,19 @@ username_form.addEventListener("submit", async (event) =>{
     if(data.username === ""){
         const debug_message = "Username required!";
 
+        error_box.style.color = "#ff4c4c"; // Bright red
         error_box.textContent = debug_message
+        
+        await clear_error_box(error_box); // Clear error box
         return;
 
     }
 
+    const debug_message = "Sending username to server...";
+    error_box.style.color = "#39ff14"; // Neon green
+    error_box.textContent = debug_message;
+
+    await clear_error_box(error_box); // Clear error box
     
 
     // Talk to server
@@ -47,22 +63,32 @@ username_form.addEventListener("submit", async (event) =>{
 
             // If the fetch request is not ok
             if(!post_data.ok){
-                const response = await post_data.json();
+                const response = await post_data.json(); // Await json response/
+                const debug_message = response.message;
 
-                await delay_time(2000); // Delay by 2 seconds
-                console.log("Error from server: " + response.message);
+                // Debug
+                await delay_time(2000); // For delay await text clearance
+                error_box.style.color = "#ff4c4c";
+                error_box.textContent = debug_message;
+
+                await clear_error_box(error_box); // Clear error box
                 return;
 
             }
             
             // Else 
             const response = await post_data.json();
+            const debug_message = response.message;
 
-            await delay_time(1000); // Delay by 1 second
-            console.log("Server response: " + response.message);
+            // Debug
+            await delay_time(2000); // For delay await text clearance
+            error_box.style.color = "#39ff14";
+            error_box.textContent = debug_message;
 
-            await delay_time(2000); // Delay by 2 and reset form
-            username_form.reset();
+            await clear_error_box(error_box); // Clear error box
+            username_form.reset(); // And reset form
+
+            return;
 
 
         }

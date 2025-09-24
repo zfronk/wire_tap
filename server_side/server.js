@@ -47,9 +47,7 @@ app.post("/accept_user", (req, res) =>{
 
 // On invalid request
 app.use((req, res) =>{
-    return res.status(404).json({
-        status: "Invalid endpoint reached!"
-    });
+    return res.status(404).sendFile(path.join(__dirname, "../client_side/html/404.html"));
 });
 
 
