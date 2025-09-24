@@ -5,17 +5,53 @@ const path = require("path");
 const port = process.env.PORT || 9000; // Use port from env variables or default to 9000
 
 app.use(express.static(path.join(__dirname, "../client_side"))) // Use static file from client side on request
+app.use(express.json()); // Accept json content form client
 
 // Routes
 // Root request
 app.get("/", (req, res) =>{
-    return res.sendFile(path.join(__dirname, "../client_side/index.html"));  
+    return res.sendFile(path.join(__dirname, "../client_side/html/index.html"));  
 });
 
+app.post("/accept_user", (req, res) =>{
+    try{
+        const data = req.body;
+
+        // If no username or username is empty
+        if(!data.username || data.username.trim() === ""){
+            // Bad request
+            return res.status(400).json({
+                status: "Error",
+                message: "Username required!"
+
+            });
+
+        }
+
+        // Else if valid username
+        console.log("New user: " + data.username);
+
+        return res.status(200).json({
+            status: "Success",
+            message: "Username accepted!"            
+        });
+
+    }
+    catch(error){
+        res.status(500).json({
+            status:  "Error",
+            message: "Server error: " + error.message
+        })
+    }
+})
+
 // On invalid request
-app.use(() =>{
-    return res.sendFile(path.join(__dirname, "../client_side/404.html"));
+app.use((req, res) =>{
+    return res.status(404).json({
+        status: "Invalid endpoint reached!"
+    });
 });
+
 
 // Start server
 app.listen(port, () =>{
