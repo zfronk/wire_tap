@@ -30,10 +30,26 @@ h1{
     margin: 0px;
 }
 
+h2{
+    font-family: "header_font";
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 30px;
+    color: #00e5ff; /* Neon*/
+
+    text-shadow: 2px 8px 48px;
+    margin: 40px;
+    margin-bottom: 15px;
+}
+
 /*Phone and small screens*/
 @media(max-width: 768px){
     h1{
         font-size: 40px;
+    }
+
+    h2{
+        font-size: 23px;
     }
 
 }
@@ -47,3 +63,113 @@ p, label{
     line-height: 0.75;
 }
 
+/*For larger screens*/
+#chat_window{
+    border: 1px solid #1c3a47;
+    width: 700px;
+    height: 50vh;
+
+    margin: 40px auto;
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px #004f66;
+    overflow-y: auto;
+}
+
+#message_input{
+    width: 50%;
+    height: auto;
+    padding: 10px;
+
+    font-family: "body_font";
+    border-radius: 5px;
+
+}
+
+#send_message_button{
+    padding: 10px;
+    font-family: "body_font";
+    font-weight: bold;
+}
+
+#send_message_button:hover{
+    cursor: pointer;
+    box-shadow: 0px 0px 24px #00ff99;
+    
+}
+
+/*For smaller phones*/
+@media(max-width: 768px){
+    #chat_window{
+        width: 90%;
+        height: 40vh;
+    }
+
+    #message_input{
+        width: 60%;
+        height: auto;
+        padding: 10px;
+    }
+
+}
+
+
+hr{
+    border: 0.5px solid white;
+    margin: 25px auto;
+    width: 50%;
+}
+
+/*For larger screens*/
+@media(min-width: 768px){
+    hr{
+        width: 25%;
+    }
+}
+
+#chat_footer_section{
+    display: flex;
+    justify-content: center;
+    width: 70%;
+
+    margin: 0px auto;
+}
+
+/*For larger screens*/
+@media(min-width: 768px){
+    hr{
+        width: 25%;
+    }
+
+    #chat_footer_section{
+        width: 50%;
+    }
+}
+
+#stats_display_section{
+    text-align: left;    
+    margin: 0px auto;
+    flex-grow: 1;
+
+}
+
+#logout_section{
+    flex-grow: 0;
+    margin-top: 40px;
+}
+
+@media(max-width: 768px){
+    #logout_section{
+        margin-left: 100px;
+    }
+
+}
+
+#logout_button{
+    font-family: "body_font";
+    font-weight: bolder;
+
+    border: 2px solid whitesmoke;
+    padding: 5px;
+    box-shadow: 2px 2px 24px #00ff99;
+
+}
