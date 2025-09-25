@@ -79,6 +79,10 @@ username_form.addEventListener("submit", async (event) =>{
             // Else 
             const response = await post_data.json();
             const debug_message = response.message;
+            const accepted_user = response.username;
+
+            // Store accepted user in session
+            sessionStorage.setItem("accepted_user", accepted_user);
 
             // Debug
             await delay_time(2000); // For delay await text clearance
@@ -88,12 +92,22 @@ username_form.addEventListener("submit", async (event) =>{
             await clear_error_box(error_box); // Clear error box
             username_form.reset(); // And reset form
 
+            await delay_time(1000); // Delay befor redirect
+            window.location.href = "/chathub"; // Redirect to the chat Hub
+
             return;
 
 
         }
         catch(error){
-            console.log(`Opps an error occured: ${error.message}`);
+            await delay_time(2000); // For delay await text clearance
+
+            // Debug
+            const debug_message = `Opps an error occured: ${error.message}`;
+            error_box.style.color = "#ff4c4c";
+            error_box.textContent = debug_message;
+            await clear_error_box(error_box); // Clear error box
+            return;
 
         }
     }

@@ -1,0 +1,49 @@
+*{
+    -webkit-tap-highlight-color: transparent;
+    outline: none;;
+}
+/*Body font*/
+@font-face{
+    src: url("../fonts/playtime.ttf") format("truetype");
+    font-family: "body_font"
+}
+
+/*Header font*/
+@font-face{
+    src: url("../fonts/kid.otf") format("opentype");
+    font-family: "header_font"
+}
+
+body{
+    text-align: center;
+    background-color: #1a1a2e; /*Dark  blue*/
+}
+
+h1{
+    font-family: "header_font";
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 65px;
+    color: #00ff99; /* Neon*/
+
+    text-shadow: 2px 8px 48px;
+    margin: 0px;
+}
+
+/*Phone and small screens*/
+@media(max-width: 768px){
+    h1{
+        font-size: 40px;
+    }
+
+}
+
+p, label{
+    font-family: "body_font";
+    color: #f5f5f5;
+}
+
+.intro_text{
+    line-height: 0.75;
+}
+

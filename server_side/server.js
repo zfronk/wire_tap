@@ -33,7 +33,9 @@ app.post("/accept_user", (req, res) =>{
 
         return res.status(200).json({
             status: "Success",
-            message: "Username accepted!"            
+            message: "Username accepted!",
+            username: data.username.trim()
+
         });
 
     }
@@ -44,6 +46,11 @@ app.post("/accept_user", (req, res) =>{
         })
     }
 })
+
+app.get("/chathub", (req, res) =>{
+    return res.sendFile(path.join(__dirname, "../client_side/html/chathub.html"));
+
+});
 
 // On invalid request
 app.use((req, res) =>{
