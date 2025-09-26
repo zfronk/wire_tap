@@ -1,5 +1,12 @@
 const express = require("express");
+const http = require("http"); // Sockets need raw http
+const socketio = require("socket.io");
 const app = express(); // Use express framework
+
+
+const server = http.createServer(app); // Use app to handle routes ... express handler
+const io = new socketio.Server(server); // Process web sockets on the given port!
+
 const dotenv = require("dotenv").config(); // Use dotenv to manage environment variables
 const path = require("path");
 const port = process.env.PORT || 9000; // Use port from env variables or default to 9000
