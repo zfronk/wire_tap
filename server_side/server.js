@@ -14,23 +14,26 @@ const port = process.env.PORT || 9000; // Use port from env variables or default
 app.use(express.static(path.join(__dirname, "../client_side"))) // Use static file from client side on request
 app.use(express.json()); // Accept json content form client
 
+
 // Routes
 // Root request
 
 // Handle web sockets connections
 io.on("connection", (socket) =>{
+
+    let connected_user;
     
     // Listen for user connections
     socket.on("user_connected", (data) =>{
 
-        // Attach the username to the socket
-        console.log(data.message);
-        console.log(data.username);
-    
-        socket.username = data.username;
+        // Attach the socket.username to the global connected user
+        connected_user = socket.username;
+        connected_user = data.username;
 
-        // Broadcast to every user online...
-        io.emit("show_connected_users", data.message);
+        console.log(`${connected_user} connected to chat!`);
+    
+        // Broadcast to every user online  expect for the given user...
+        socket.broadcast.emit("show_connected_users", data.message);
     });
 
     // Listen to user messages
@@ -41,10 +44,11 @@ io.on("connection", (socket) =>{
     });
 
     socket.on("disconnect", ()=>{
-        const disconnection_message = `${socket.username} disconnected from chat!`;
+        const disconnection_message = `${connected_user} disconnected from chat!`;
         console.log(disconnection_message);
 
-        io.emit("disconnected_user", disconnection_message);
+        // Send to all remaining sockets
+        socket.broadcast.emit("disconnected_user", disconnection_message);
     });
 
 });

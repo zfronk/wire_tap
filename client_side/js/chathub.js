@@ -11,12 +11,19 @@ socket.on("connect", ()=>{
         message: `${username} connected to chat!`,
         username: username
     }
+
+    const you_connected_string = `You connected to chat!`;
+    const you_connected_string_elem = document.createElement("p");
+
+    you_connected_string_elem.classList.add("connection_string");
+    you_connected_string_elem.textContent = you_connected_string;
+    chat_window.appendChild(you_connected_string_elem);
     
     socket.emit("user_connected", connection_string); // Send the connection string to the server
 
 });
 
-// Listen to server for show connected users events
+// Listen to server for show connected users events to all connected except for the given client
 socket.on("show_connected_users", (data) =>{
     const connection_string_elem = document.createElement("p"); // P element to hold string
     connection_string_elem.textContent = data;
@@ -48,6 +55,16 @@ socket.on("retreive_message_sent", (data) =>{
     chat_window.appendChild(div_elem);
 
 
+
+});
+
+// On disconnnection
+socket.on("disconnected_user", (data) =>{
+    const disconnected_string_elem = document.createElement("p"); // P element to hold string
+    disconnected_string_elem.textContent = data;
+    disconnected_string_elem.classList.add("disconnected_string");
+
+    chat_window.appendChild(disconnected_string_elem);
 
 });
 

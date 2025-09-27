@@ -23,6 +23,9 @@ html{
 body{
     text-align: center;
     background-color: #1a1a2e; /*Dark  blue*/
+
+    margin: 0px;
+    padding: 0px;
 }
 
 h1{
@@ -203,6 +206,8 @@ hr{
     padding-right: 2.5px;
     margin: 0px;
 
+    font-size: small;
+
 }
 
 .user_message{
@@ -210,6 +215,8 @@ hr{
     font-family: "body_font";
     padding: 0px;
     margin: 0px;
+
+    font-size: small;
 }
 
 .whole_message_container{
@@ -222,9 +229,19 @@ hr{
 
 .connection_string{
     color: #00ff99; /*Neon green*/
-    padding: 0px;
+    padding: 2px;
     margin: 0px;
 
     font-style: italic;
     font-size: small;
+}
+
+.disconnected_string{
+    color: #ff4c4c; /*Neon green*/
+    padding: 5px;
+    margin: 0px;
+
+    font-style: italic;
+    font-size: small;
+
 }

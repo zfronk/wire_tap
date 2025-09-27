@@ -17,6 +17,9 @@
 body{
     text-align: center;
     background-color: #1a1a2e; /*Dark  blue*/
+
+    padding: 0px;
+    margin: 0px;
 }
 
 h1{
