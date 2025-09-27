@@ -16,6 +16,40 @@ app.use(express.json()); // Accept json content form client
 
 // Routes
 // Root request
+
+// Handle web sockets connections
+io.on("connection", (socket) =>{
+    
+    // Listen for user connections
+    socket.on("user_connected", (data) =>{
+
+        // Attach the username to the socket
+        console.log(data.message);
+        console.log(data.username);
+    
+        socket.username = data.username;
+
+        // Broadcast to every user online...
+        io.emit("show_connected_users", data.message);
+    });
+
+    // Listen to user messages
+    socket.on("message_sent", (data) =>{
+        // Broadcast to all clients
+        io.emit("retreive_message_sent", data);
+
+    });
+
+    socket.on("disconnect", ()=>{
+        const disconnection_message = `${socket.username} disconnected from chat!`;
+        console.log(disconnection_message);
+
+        io.emit("disconnected_user", disconnection_message);
+    });
+
+});
+
+
 app.get("/", (req, res) =>{
     return res.sendFile(path.join(__dirname, "../client_side/html/index.html"));  
 });
@@ -36,8 +70,6 @@ app.post("/accept_user", (req, res) =>{
         }
 
         // Else if valid username
-        console.log("New user: " + data.username);
-
         return res.status(200).json({
             status: "Success",
             message: "Username accepted!",
@@ -59,6 +91,7 @@ app.get("/chathub", (req, res) =>{
 
 });
 
+
 // On invalid request
 app.use((req, res) =>{
     return res.status(404).sendFile(path.join(__dirname, "../client_side/html/404.html"));
@@ -66,6 +99,6 @@ app.use((req, res) =>{
 
 
 // Start server
-app.listen(port, () =>{
-    console.log("Server live on port " + port);
-});
+server.listen(port, ()=>{
+    console.log("Server running on " + 3700);
+})

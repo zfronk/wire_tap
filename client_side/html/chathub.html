@@ -30,6 +30,9 @@
 
             <!--chat window outer section-->
             <div id="chat_window_outer_section">
+
+                <p id="error_box"></p>
+                <!-- Send message form-->
                 <form id="send_message_form">
                     <input type="text" placeholder="Type a message..." id="message_input" autocomplete="off">
                     <button id="send_message_button" type="submit"> Send </button>
@@ -60,6 +63,8 @@
 
     </main>
     
+    <!--Add script for socket connections-->
+    <script src="/socket.io/socket.io.js"></script>
     <script src="../js/chathub.js" defer></script>
 </body>
 </html>
