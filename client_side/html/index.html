@@ -19,13 +19,26 @@
 
         <!--Username submission form-->
         <form id="username_form">
-            <label for="">Enter username: 
-                <input type="text" id="username" name="username" placeholder="dominator254">
-            </label>
+            <div class="nested_data">
+                <label for="">Enter username: 
+                    <input type="text" id="username" name="username" placeholder="dominator254">
+                </label>
+
+                <label for="email_address">Email address:
+                    <input type="email" id="email_address" name="email_address" placeholder="guesswho@gmail.com">
+                </label>
+                
+                <label for="password">Password:
+                    <input type="password" id="password" name="password" placeholder="tFJ;Bc=2+$@!*Gd">
+                </label>
+
+            </div>
+
+            <p>Already a member? <a href="">Login here...</a></p>
 
             <!--Error box-->
             <p id="error_box"></p>
-            <button type="submit" id="join_chat_button">Join Chat!</button>
+            <button type="submit" id="join_chat_button">Register!</button>
         
         </form>
         
