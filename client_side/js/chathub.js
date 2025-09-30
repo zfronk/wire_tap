@@ -3,6 +3,9 @@ const send_message_form = document.getElementById("send_message_form");
 const error_box = document.getElementById("error_box");
 const send_message_button = document.getElementById("send_message_button");
 const chat_window = document.getElementById("chat_window");
+const users_online_count = document.getElementById("users_online_count");
+const leave_chat_button = document.getElementById("leave_chat_button");
+
 const socket = io(); // Enable sockets connetion on the same port...
 
 // On connection
@@ -58,6 +61,11 @@ socket.on("retreive_message_sent", (data) =>{
 
 });
 
+socket.on("users_online", (data) =>{
+    users_online_count.textContent = data; // Update the socket when a new user connects...
+
+});
+
 // On disconnnection
 socket.on("disconnected_user", (data) =>{
     const disconnected_string_elem = document.createElement("p"); // P element to hold string
@@ -72,9 +80,10 @@ socket.on("disconnected_user", (data) =>{
 const overwrite_welcometext = () =>{
     // If user available overwrite welcome text
     if(username){
-        const welcome_text = document.getElementById("welcome_text");
+        const username_intro = document.getElementById("username_intro");
 
-        welcome_text.textContent = `Hey there ${username}, welcome to WireTap chatHub!`;
+        username_intro.style.color = "#00e5ff";
+        username_intro.textContent = username;
         return;
 
     }
@@ -106,6 +115,7 @@ const clear_input = async (error_box, send_message_button) =>{
 }
 
 // Grab input from the message box and append to chat
+// Function to add event listener to message form
 send_message_form.addEventListener("submit",  async (event) =>{
     event.preventDefault(); // Prevent default submission
 
@@ -127,6 +137,13 @@ send_message_form.addEventListener("submit",  async (event) =>{
 
     }
 
+    // If socket.connected returns false
+    else if(!socket.connected){
+        console.log("Server is offline");
+        return;
+
+    }
+
     // Else append
     // Object data
     const data_to_send = {
@@ -145,6 +162,17 @@ send_message_form.addEventListener("submit",  async (event) =>{
 
 
 
+});
+
+// On leave
+leave_chat_button.addEventListener("click", async () =>{
+    leave_chat_button.disabled = true;
+
+    // Manually kick out user
+    socket.disconnect();
+    sessionStorage.clear(); // Clear all sessions data stored...
+    await delay_execution(1000); // 2 Seconds
+    window.location.href = "/"; // Take back to root
 });
 
 

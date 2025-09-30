@@ -11,17 +11,19 @@ const dotenv = require("dotenv").config(); // Use dotenv to manage environment v
 const path = require("path");
 const port = process.env.PORT || 9000; // Use port from env variables or default to 9000
 
+let users_online = 0;
+
 app.use(express.static(path.join(__dirname, "../client_side"))) // Use static file from client side on request
 app.use(express.json()); // Accept json content form client
-
-
-// Routes
-// Root request
 
 // Handle web sockets connections
 io.on("connection", (socket) =>{
 
     let connected_user;
+    users_online++; // Increment users online
+
+    // Show all online users
+    io.emit("users_online", users_online);
     
     // Listen for user connections
     socket.on("user_connected", (data) =>{
@@ -47,6 +49,11 @@ io.on("connection", (socket) =>{
         const disconnection_message = `${connected_user} disconnected from chat!`;
         console.log(disconnection_message);
 
+        users_online--; // Decrement users online one leave
+
+        // Show all
+        io.emit("users_online", users_online);
+
         // Send to all remaining sockets
         socket.broadcast.emit("disconnected_user", disconnection_message);
     });
@@ -54,6 +61,8 @@ io.on("connection", (socket) =>{
 });
 
 
+// Routes
+// Root request
 app.get("/", (req, res) =>{
     return res.sendFile(path.join(__dirname, "../client_side/html/index.html"));  
 });
@@ -104,5 +113,5 @@ app.use((req, res) =>{
 
 // Start server
 server.listen(port, ()=>{
-    console.log("Server running on " + 3700);
+    console.log("Server running on " + port);
 })

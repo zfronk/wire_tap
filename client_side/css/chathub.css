@@ -32,11 +32,12 @@ h1{
     font-family: "header_font";
     text-transform: uppercase;
     letter-spacing: 2.5px;
-    font-size: 65px;
+    font-size: 60px;
     color: #00ff99; /* Neon*/
 
     text-shadow: 2px 8px 48px;
     margin: 0px;
+    margin-top: 5px;
 }
 
 h2{
@@ -75,7 +76,7 @@ p, label{
 #chat_window{
     border: 1px solid #1c3a47;
     width: 700px;
-    height: 50vh;
+    height: 45vh;
 
     margin: 40px auto;
     margin-bottom: 25px;
@@ -138,7 +139,7 @@ hr{
 #chat_footer_section{
     display: flex;
     justify-content: center;
-    width: 70%;
+    width: 75%;
 
     margin: 0px auto;
 }
@@ -161,19 +162,20 @@ hr{
 
 }
 
-#logout_section{
+#leave_chat_section{
     flex-grow: 0;
     margin-top: 40px;
 }
 
+/*For phones*/
 @media(max-width: 768px){
-    #logout_section{
+    #leave_chat_section{
         margin-left: 100px;
     }
 
 }
 
-#logout_button{
+#leave_chat_button{
     font-family: "body_font";
     font-weight: bolder;
 
@@ -183,7 +185,7 @@ hr{
 
 }
 
-#logout_button:hover{
+#leave_chat_button:hover{
     box-shadow: 2px 2px 32px white;
     cursor: pointer;
 }
@@ -244,4 +246,17 @@ hr{
     font-style: italic;
     font-size: small;
 
+}
+
+#messages_sent_count{
+    font-weight: bold;
+    font-size: small;
+    color: #00e5ff;
+
+}
+
+#users_online_count{
+    font-weight: bold;
+    font-size: small;
+    color: #00e5ff;
 }

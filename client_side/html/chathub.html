@@ -17,7 +17,7 @@
 
     <main>
         <section id="chathub_intro_section">
-            <p class="intro_text" id="welcome_text">Hey there, welcome to WireTap chatHub!</p>
+            <p class="intro_text" id="welcome_text">Hey there <span id="username_intro"></span>, welcome to WireTap chatHub!</p>
             <p class="intro_text">Hope you are ready to connect...</p>
 
         </section>
@@ -47,14 +47,14 @@
 
         <section id="chat_footer_section">
             <div id="stats_display_section">
-                <p>Users online: <span></span></p>
-                <p>Messages sent: <span></span></p>
+                <p>Users online: <span id="users_online_count">NIL</span></p>
+                <p>Sent messages: <span id="messages_sent_count">NIL</span></p>
 
             </div>
 
             <!--Leave chat button-->
-            <div id="logout_section">
-                <button id="logout_button">Leave Chat!</button>
+            <div id="leave_chat_section">
+                <button id="leave_chat_button">Leave Chat!</button>
 
             </div>
 
